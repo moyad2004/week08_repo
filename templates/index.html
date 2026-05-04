@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Monitor thingy</title>
+    <!-- google fonts, saw this on a tutorial -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <div class="logo">⬡ NETWATCH</div>
+        <div class="status-bar">
+            <span class="dot" id="connection-dot"></span>
+            <span id="connection-status">connecting...</span>
+            <span class="time" id="live-time"></span>
+        </div>
+    </div>
+
+    <!-- STATS ROW - the 4 number boxes at top -->
+    <div class="stats-row">
+        <div class="stat-box">
+            <div class="stat-label">TOTAL LOGS</div>
+            <div class="stat-number" id="total-logs">0</div>
+        </div>
+        <div class="stat-box critical-box">
+            <div class="stat-label">CRITICAL</div>
+            <div class="stat-number" id="critical-count">0</div>
+        </div>
+        <div class="stat-box warn-box">
+            <div class="stat-label">WARNINGS</div>
+            <div class="stat-number" id="warning-count">0</div>
+        </div>
+        <div class="stat-box alert-box">
+            <div class="stat-label">THREATS</div>
+            <div class="stat-number" id="threat-count">0</div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT - two columns -->
+    <div class="main-grid">
+
+        <!-- LEFT: live log feed -->
+        <div class="panel" id="log-panel">
+            <div class="panel-header">
+                <span>▶ LIVE LOG FEED</span>
+                <button onclick="clearLogs()" class="clear-btn">clear</button>
+            </div>
+            <div class="log-feed" id="log-feed">
+                <!-- logs get added here by javascript -->
+                <div class="empty-msg">waiting for logs... 👀</div>
+            </div>
+        </div>
+
+        <!-- RIGHT: threat alerts -->
+        <div class="panel" id="alert-panel">
+            <div class="panel-header">
+                <span>⚠ THREAT ALERTS</span>
+                <span class="badge" id="alert-badge">0</span>
+            </div>
+            <div class="alert-feed" id="alert-feed">
+                <div class="empty-msg">no threats detected yet!!</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- socket.io library thing - needed for websockets -->
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
